@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora: cuánto te cuesta el saldo de la tarjeta de crédito</title>
+<meta name="description" content="Calculá cuánto pagás por mes de intereses por financiar el saldo de la tarjeta en Argentina y cuánto ahorrarías refinanciando. Gratis, con las tasas de noviembre 2026.">
+<link rel="canonical" href="https://habitosfixhoy.online/calculadora/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Hábitos Fix Hoy · comparador de costo de deuda. Columna única, resultado antes del detalle. */
+:root{
+  --papel:#fbf8f3; --tinta:#1f2a24; --suave:#5b6a62; --linea:#e8e2d7;
+  --verde:#2f7a57; --verde-claro:#e3f1e9; --alarma:#b3401f; --alarma-clara:#fbe9e2;
+  --sol:#f2b84b; --tarjeta:#ffffff;
+  --display:"Fraunces",Georgia,serif; --texto:"Karla",system-ui,-apple-system,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --papel:#151a17; --tinta:#eef2ee; --suave:#9aa9a1; --linea:#2b332e;
+    --verde:#5dbd8c; --verde-claro:#1b2f25; --alarma:#f08a63; --alarma-clara:#331c13;
+    --sol:#f2b84b; --tarjeta:#1c2320; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --papel:#151a17; --tinta:#eef2ee; --suave:#9aa9a1; --linea:#2b332e;
+  --verde:#5dbd8c; --verde-claro:#1b2f25; --alarma:#f08a63; --alarma-clara:#331c13;
+  --sol:#f2b84b; --tarjeta:#1c2320; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--texto);
+     font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.envoltorio{max-width:720px;margin:0 auto;padding:28px 18px 56px}
+h1{font-family:var(--display);font-size:clamp(1.8rem,5.5vw,2.6rem);line-height:1.1;
+   margin:0 0 10px;text-wrap:balance;font-weight:700}
+.bajada{color:var(--suave);margin:0 0 26px;max-width:58ch}
+.marca{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--verde);
+       font-weight:700;margin:0 0 14px}
+
+.panel{background:var(--tarjeta);border:1px solid var(--linea);border-radius:16px;padding:20px;margin-bottom:22px}
+.campo{margin-bottom:20px}
+.campo:last-child{margin-bottom:0}
+label{display:block;font-weight:700;font-size:.95rem;margin-bottom:7px}
+.ayuda{font-size:.84rem;color:var(--suave);margin:5px 0 0}
+.entrada{display:flex;align-items:center;gap:8px;border:1.5px solid var(--linea);
+         border-radius:10px;background:var(--papel);padding:0 12px}
+.entrada span{color:var(--suave);font-weight:700}
+.entrada input{border:0;background:transparent;color:var(--tinta);font:700 1.25rem var(--texto);
+               padding:11px 0;width:100%;font-variant-numeric:tabular-nums;min-width:0}
+.entrada input:focus{outline:none}
+.entrada:focus-within{border-color:var(--verde);box-shadow:0 0 0 3px var(--verde-claro)}
+input[type=range]{width:100%;margin:12px 0 0;accent-color:var(--verde)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:460px){.dos{grid-template-columns:1fr}}
+
+.resultado{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+@media (max-width:520px){.resultado{grid-template-columns:1fr}}
+.caja{border-radius:16px;padding:18px;border:1px solid var(--linea)}
+.caja.mal{background:var(--alarma-clara);border-color:color-mix(in srgb,var(--alarma) 30%,transparent)}
+.caja.bien{background:var(--verde-claro);border-color:color-mix(in srgb,var(--verde) 30%,transparent)}
+.caja h3{margin:0 0 4px;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+.caja.mal h3{color:var(--alarma)} .caja.bien h3{color:var(--verde)}
+.cifra{font-family:var(--display);font-size:clamp(1.6rem,6.5vw,2.1rem);font-weight:700;
+       line-height:1.05;font-variant-numeric:tabular-nums;margin:6px 0 2px}
+.pie{font-size:.86rem;color:var(--suave)}
+
+.ahorro{background:var(--tinta);color:var(--papel);border-radius:16px;padding:22px;text-align:center;margin-bottom:16px}
+.ahorro .rotulo{font-size:.82rem;letter-spacing:.07em;text-transform:uppercase;opacity:.75;font-weight:700}
+.ahorro .grande{font-family:var(--display);font-size:clamp(2.2rem,9vw,3.2rem);font-weight:700;
+                line-height:1.05;margin:8px 0 4px;font-variant-numeric:tabular-nums;color:var(--sol)}
+.ahorro .sub{font-size:.95rem;opacity:.85}
+
+.barras{margin:4px 0 0}
+.fila{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.fila .etq{flex:0 0 92px;font-size:.83rem;color:var(--suave);font-weight:700}
+.pista{flex:1;height:26px;background:var(--linea);border-radius:7px;overflow:hidden}
+.relleno{height:100%;border-radius:7px;transition:width .35s ease}
+.relleno.mal{background:var(--alarma)} .relleno.bien{background:var(--verde)}
+.fila .val{flex:0 0 auto;font-weight:700;font-variant-numeric:tabular-nums;font-size:.92rem}
+
+.nota{font-size:.88rem;color:var(--suave);border-left:3px solid var(--linea);padding-left:14px;margin:22px 0}
+.cierre{background:var(--tarjeta);border:1px solid var(--linea);border-radius:16px;padding:22px;margin-top:26px}
+.cierre h2{font-family:var(--display);font-size:1.3rem;margin:0 0 8px}
+.cierre p{margin:0 0 14px;color:var(--suave)}
+.boton{display:inline-block;background:var(--verde);color:#fff;text-decoration:none;font-weight:700;
+       padding:13px 22px;border-radius:11px}
+.boton:focus-visible,.entrada input:focus-visible{outline:3px solid var(--sol);outline-offset:2px}
+footer{margin-top:30px;font-size:.8rem;color:var(--suave);text-align:center}
+@media (prefers-reduced-motion:reduce){.relleno{transition:none}}
+</style>
+</head>
+<body>
+<div class="envoltorio">
+  <p class="marca">Hábitos Fix Hoy</p>
+  <h1>¿Cuánto te cuesta de verdad el saldo de tu tarjeta?</h1>
+  <p class="bajada">Poné lo que debés y fijate la diferencia entre seguir financiando el resumen y refinanciar ese saldo. Los dos porcentajes vienen cargados con las tasas que se estaban cobrando en noviembre de 2026, y los podés cambiar por los tuyos.</p>
+
+  <div class="panel">
+    <div class="campo">
+      <label for="saldo">Cuánto debés en la tarjeta</label>
+      <div class="entrada"><span>$</span><input id="saldo" type="text" inputmode="numeric" value="1.000.000" autocomplete="off"></div>
+      <input id="rango" type="range" min="50000" max="5000000" step="50000" value="1000000" aria-label="Ajustar el saldo de la tarjeta">
+    </div>
+    <div class="dos">
+      <div class="campo">
+        <label for="tasaAlta">Tasa que te cobran hoy</label>
+        <div class="entrada"><input id="tasaAlta" type="text" inputmode="decimal" value="86" autocomplete="off"><span>% TNA</span></div>
+        <p class="ayuda">Financiación de saldo en bancos de primera línea.</p>
+      </div>
+      <div class="campo">
+        <label for="tasaBaja">Tasa si refinanciás</label>
+        <div class="entrada"><input id="tasaBaja" type="text" inputmode="decimal" value="29" autocomplete="off"><span>% TNA</span></div>
+        <p class="ayuda">Líneas de refinanciación de saldos de bancos públicos.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="resultado">
+    <div class="caja mal">
+      <h3>Como estás hoy</h3>
+      <div class="cifra" id="mesAlto">$71.667</div>
+      <div class="pie">por mes en intereses</div>
+      <div class="cifra" id="anioAlto" style="font-size:1.15rem;margin-top:12px">$860.000</div>
+      <div class="pie">en doce meses</div>
+    </div>
+    <div class="caja bien">
+      <h3>Refinanciado</h3>
+      <div class="cifra" id="mesBajo">$24.167</div>
+      <div class="pie">por mes en intereses</div>
+      <div class="cifra" id="anioBajo" style="font-size:1.15rem;margin-top:12px">$290.000</div>
+      <div class="pie">en doce meses</div>
+    </div>
+  </div>
+
+  <div class="ahorro">
+    <div class="rotulo">Lo que estás dejando en el camino</div>
+    <div class="grande" id="ahorroAnio">$570.000</div>
+    <div class="sub" id="ahorroMes">Son $47.500 por mes que hoy se van en intereses.</div>
+  </div>
+
+  <div class="panel barras">
+    <div class="fila"><div class="etq">Hoy</div><div class="pista"><div class="relleno mal" id="barraAlta" style="width:100%"></div></div><div class="val" id="valAlta">$71.667</div></div>
+    <div class="fila"><div class="etq">Refinanciado</div><div class="pista"><div class="relleno bien" id="barraBaja" style="width:34%"></div></div><div class="val" id="valBaja">$24.167</div></div>
+    <p class="ayuda" style="margin-top:12px">Intereses por mes, a igual saldo.</p>
+  </div>
+
+  <p class="nota">Las cuentas usan la tasa nominal sobre el saldo, que es la forma más conservadora de mirarlo: el costo real es más alto, porque encima de esos intereses va el IVA del 21% y los cargos de la tarjeta. No todas las personas califican para refinanciar, y cada banco pide lo suyo. Esto es material educativo, no asesoramiento financiero: la cuenta es para que vayas a tu banco sabiendo qué preguntar.</p>
+
+  <div class="cierre">
+    <h2>Si el número te asustó, empezá por verlo completo</h2>
+    <p>La planilla de gastos te muestra cuánto de tu sueldo se está yendo en cuotas y deudas, con tus números. Es gratis.</p>
+    <a class="boton" href="https://habitosfixhoy.online">Descargar la planilla</a>
+  </div>
+
+  <footer>Hábitos Fix Hoy · habitosfixhoy.online</footer>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var saldoInput = $('saldo'), rango = $('rango'), tAlta = $('tasaAlta'), tBaja = $('tasaBaja');
+
+  function aNumero(txt){
+    var limpio = String(txt).replace(/[^\d,.-]/g,'').replace(/\./g,'').replace(',','.');
+    var n = parseFloat(limpio);
+    return isFinite(n) ? n : 0;
+  }
+  function pesos(n){
+    return '$' + Math.round(n).toLocaleString('es-AR');
+  }
+  function calcular(){
+    var saldo = aNumero(saldoInput.value);
+    var ta = aNumero(tAlta.value), tb = aNumero(tBaja.value);
+    if (saldo < 0) saldo = 0;
+    if (ta < 0) ta = 0; if (tb < 0) tb = 0;
+
+    var mesAlto = saldo * (ta/100/12);
+    var mesBajo = saldo * (tb/100/12);
+    var dif = mesAlto - mesBajo;
+
+    $('mesAlto').textContent = pesos(mesAlto);
+    $('mesBajo').textContent = pesos(mesBajo);
+    $('anioAlto').textContent = pesos(mesAlto*12);
+    $('anioBajo').textContent = pesos(mesBajo*12);
+    $('valAlta').textContent = pesos(mesAlto);
+    $('valBaja').textContent = pesos(mesBajo);
+
+    var tope = Math.max(mesAlto, mesBajo, 1);
+    $('barraAlta').style.width = (mesAlto/tope*100) + '%';
+    $('barraBaja').style.width = (mesBajo/tope*100) + '%';
+
+    if (dif > 0){
+      $('ahorroAnio').textContent = pesos(dif*12);
+      $('ahorroMes').textContent = 'Son ' + pesos(dif) + ' por mes que hoy se van en intereses.';
+    } else {
+      $('ahorroAnio').textContent = pesos(0);
+      $('ahorroMes').textContent = 'Con esas dos tasas no hay diferencia a favor.';
+    }
+  }
+  function formatearSaldo(){
+    var n = aNumero(saldoInput.value);
+    saldoInput.value = n ? n.toLocaleString('es-AR') : '';
+  }
+
+  saldoInput.addEventListener('input', function(){
+    var n = aNumero(saldoInput.value);
+    if (n >= 50000 && n <= 5000000) rango.value = n;
+    calcular();
+  });
+  saldoInput.addEventListener('blur', function(){ formatearSaldo(); calcular(); });
+  rango.addEventListener('input', function(){
+    saldoInput.value = Number(rango.value).toLocaleString('es-AR');
+    calcular();
+  });
+  tAlta.addEventListener('input', calcular);
+  tBaja.addEventListener('input', calcular);
+
+  calcular();
+})();
+</script>
+</body>
+</html>
