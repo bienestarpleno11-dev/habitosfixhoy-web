@@ -290,12 +290,12 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
         <span class="pill">Pensado para Argentina y Latinoamérica</span>
         <h1>Que tu sueldo te alcance. <em>Ordená tu plata en 21 días.</em></h1>
         <p class="lead"><strong>Plata en Orden</strong> es un plan simple, con un paso por día, para salir del rojo, dejar de pagar el mínimo de la tarjeta y empezar a ahorrar. Lo leés desde el celular y arrancás hoy.</p>
-        <div class="price-hero"><s>USD 18</s><strong>USD 19,90</strong><small>precio de lanzamiento · pago único, en tu moneda</small></div>
+        <div class="price-hero"><strong>USD 19,90</strong><small>pago único, en tu moneda · garantía de 7 días</small></div>
         <p class="fx-note" id="hero-fx" hidden></p>
         <div class="ctas">
-          <a class="btn btn-main" href="https://pay.hotmart.com/G108156813M" target="_blank" rel="noopener">Quiero Plata en Orden
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <a class="btn btn-line" href="#plan-gratis">Descargar la planilla gratis</a>
+          <a class="btn btn-sun" href="#plan-gratis">Bajar la planilla gratis
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M5 20h14" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn btn-line" href="https://pay.hotmart.com/G108156813M" target="_blank" rel="noopener">Quiero Plata en Orden</a>
         </div>
         <ul class="checks">
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg>Acceso inmediato</li>
@@ -337,6 +337,37 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
     </div>
   </section>
 
+  <section class="free" id="plan-gratis">
+    <div class="wrap">
+      <div>
+        <span class="kicker">Gratis · Descarga inmediata</span>
+        <h2>La planilla para saber en qué se te va el sueldo</h2>
+        <p>Planilla de gastos 50/30/20 para Excel y Google Sheets. Escribís tu sueldo, anotás lo que gastás, y ella te dice sola si te pasaste y en qué. La descargás en la pantalla siguiente, gratis.</p>
+        <ul>
+          <li>Se calcula sola: no tenés que armar ninguna fórmula</li>
+          <li>Te avisa si las cuotas te comen más del 20% del sueldo</li>
+          <li>Incluye el plan de 7 días para usarla</li>
+        </ul>
+      </div>
+      <form action="https://formsubmit.co/ab11fd813b255ed563f56c231f0c218e" class='lead-form' method='POST' name='plan-gratis'>
+          <input type="hidden" name="_subject" value="Nueva descarga: planilla 50/30/20">
+          <input type="hidden" name="_next" value="https://habitosfixhoy.online/gracias.html">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_replyto" value="email">
+          <input type="hidden" name="_autoresponse" value="¡Listo! Acá tenés tu planilla.&#10;&#10;DESCARGALA ACÁ:&#10;https://habitosfixhoy.online/descargas/planilla-gastos-50-30-20.xlsx&#10;&#10;Funciona en Excel y en Google Sheets (subila a Drive y se abre igual).&#10;&#10;CÓMO ARRANCAR (10 minutos):&#10;1. Abrila y escribí tu sueldo en la hoja «Mi resumen».&#10;2. Anotá lo que gastás en la hoja «Mis gastos».&#10;3. Volvé al resumen: te dice sola si te pasaste y en qué.&#10;&#10;Y acá tenés el plan de 7 días para acompañarla:&#10;https://habitosfixhoy.online/gracias.html&#10;&#10;Un consejo: llenala con el resumen de la tarjeta abierto. La primera vez duele ver el total de los gastos chicos. Eso es exactamente lo que tenía que pasar.&#10;&#10;En un par de días te escribo con el error que comete casi todo el mundo cuando arranca.&#10;&#10;Hábitos Fix Hoy&#10;habitosfixhoy.online">
+          <input type="hidden" name="origen" value="sitio-planilla">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+          <label for="lf-nombre">Tu nombre</label>
+          <input id="lf-nombre" name="nombre" autocomplete="given-name" placeholder="Ej: Laura">
+          <label for="lf-email">Tu email</label>
+          <input id="lf-email" name="email" type="email" required autocomplete="email" placeholder="tu@email.com">
+          <button type="submit" class="btn btn-main">Mandame la planilla gratis</button>
+          <small>La descargás en la pantalla siguiente, al instante. Sin spam, y podés darte de baja cuando quieras.</small>
+        </form>
+    </div>
+  </section>
+
   <section id="plata-en-orden" style="padding-top:0">
     <div class="wrap">
       <div class="star">
@@ -351,7 +382,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
             <div><b>Días 15 a 21</b><span>Tu fondo de emergencia y el hábito de ahorrar</span></div>
           </div>
           <div class="buy">
-            <div><s>USD 18</s> <strong>USD 19,90</strong></div>
+            <div><strong>USD 19,90</strong></div>
             <a class="btn btn-sun" href="https://pay.hotmart.com/G108156813M" target="_blank" rel="noopener">Quiero empezar hoy</a>
           </div>
           <small>Pago único. Hotmart te muestra el monto final en tu moneda. Garantía de 7 días.</small>
@@ -414,36 +445,6 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
     </div>
   </section>
 
-  <section class="free" id="plan-gratis">
-    <div class="wrap">
-      <div>
-        <span class="kicker">Gratis · Descarga inmediata</span>
-        <h2>La planilla para saber en qué se te va el sueldo</h2>
-        <p>Planilla de gastos 50/30/20 para Excel y Google Sheets. Escribís tu sueldo, anotás lo que gastás, y ella te dice sola si te pasaste y en qué. La descargás en la pantalla siguiente, gratis.</p>
-        <ul>
-          <li>Se calcula sola: no tenés que armar ninguna fórmula</li>
-          <li>Te avisa si las cuotas te comen más del 20% del sueldo</li>
-          <li>Incluye el plan de 7 días para usarla</li>
-        </ul>
-      </div>
-      <form action="https://formsubmit.co/ab11fd813b255ed563f56c231f0c218e" class='lead-form' method='POST' name='plan-gratis'>
-          <input type="hidden" name="_subject" value="Nueva descarga: planilla 50/30/20">
-          <input type="hidden" name="_next" value="https://habitosfixhoy.online/gracias.html">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="hidden" name="_replyto" value="email">
-          <input type="hidden" name="_autoresponse" value="¡Listo! Acá tenés tu planilla.&#10;&#10;DESCARGALA ACÁ:&#10;https://habitosfixhoy.online/descargas/planilla-gastos-50-30-20.xlsx&#10;&#10;Funciona en Excel y en Google Sheets (subila a Drive y se abre igual).&#10;&#10;CÓMO ARRANCAR (10 minutos):&#10;1. Abrila y escribí tu sueldo en la hoja «Mi resumen».&#10;2. Anotá lo que gastás en la hoja «Mis gastos».&#10;3. Volvé al resumen: te dice sola si te pasaste y en qué.&#10;&#10;Y acá tenés el plan de 7 días para acompañarla:&#10;https://habitosfixhoy.online/gracias.html&#10;&#10;Un consejo: llenala con el resumen de la tarjeta abierto. La primera vez duele ver el total de los gastos chicos. Eso es exactamente lo que tenía que pasar.&#10;&#10;En un par de días te escribo con el error que comete casi todo el mundo cuando arranca.&#10;&#10;Hábitos Fix Hoy&#10;habitosfixhoy.online">
-          <input type="hidden" name="origen" value="sitio-planilla">
-          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-          <label for="lf-nombre">Tu nombre</label>
-          <input id="lf-nombre" name="nombre" autocomplete="given-name" placeholder="Ej: Laura">
-          <label for="lf-email">Tu email</label>
-          <input id="lf-email" name="email" type="email" required autocomplete="email" placeholder="tu@email.com">
-          <button type="submit" class="btn btn-main">Mandame la planilla gratis</button>
-          <small>La descargás en la pantalla siguiente, al instante. Sin spam, y podés darte de baja cuando quieras.</small>
-        </form>
-    </div>
-  </section>
 
   <section id="faq">
     <div class="wrap faq">
