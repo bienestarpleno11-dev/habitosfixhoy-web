@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Reto gratis: Enero sin deudas nuevas · 7 días</title>
+<meta name="description" content="Siete días, diez minutos por día, para saber a dónde se va tu sueldo y no sumar una deuda más en enero. Gratis, con planilla.">
+<meta name="theme-color" content="#0f3d2e">
+<link rel="canonical" href="https://habitosfixhoy.online/reto/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_LA">
+<meta property="og:title" content="Reto gratis: Enero sin deudas nuevas · 7 días">
+<meta property="og:description" content="Siete días, diez minutos por día, para saber a dónde se va tu sueldo y no sumar una deuda más en enero. Gratis, con planilla.">
+<meta property="og:url" content="https://habitosfixhoy.online/reto/">
+<meta property="og:image" content="https://habitosfixhoy.online/img/deuda-cero-og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f3d2e'/%3E%3Cpath d='M18 33l9 9 19-21' stroke='%23ffd23f' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#fbfaf7;--paper:#ffffff;--ink:#121a16;--ink2:#3d4a43;--muted:#6b776f;--line:#e8e6df;
+  --green:#0f3d2e;--green2:#1b5e45;--mint:#e7f2ec;--sun:#ffd23f;--sun2:#fff4c7;--coral:#e8573f;
+  --serif:"Fraunces",Georgia,serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:20px;--max:1180px;--sh:0 1px 2px rgba(18,26,22,.04),0 12px 32px rgba(18,26,22,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h1,h2{font-family:var(--serif);font-weight:700}
+p{margin:0}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px))}
+section{padding:clamp(64px,8vw,112px) 0}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green2)}
+.h2{font-size:clamp(2rem,4vw,3.1rem)}
+.lead{color:var(--ink2);font-size:clamp(1.05rem,1.4vw,1.2rem);max-width:38em;margin-top:16px}
+.center{text-align:center}.center .lead{margin-inline:auto}
+.hl{background:linear-gradient(transparent 62%,var(--sun) 62%,var(--sun) 90%,transparent 90%)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:8px}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;font:700 1rem var(--sans);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-main{background:var(--green);color:#fff;box-shadow:0 10px 24px rgba(15,61,46,.28)}
+.btn-main:hover{background:var(--green2)}
+.btn-sun{background:var(--sun);color:#1d1600;box-shadow:0 10px 24px rgba(255,210,63,.35)}
+.btn-line{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn-line:hover{border-color:var(--ink)}
+.btn svg{width:18px;height:18px}
+
+
+/* Precio en moneda local */
+.ars{display:block;width:100%;margin-top:4px;font:600 .9rem var(--sans);color:var(--green2)}
+.fx-note{margin-top:10px;max-width:100%;font-size:.92rem;color:var(--ink2);background:var(--mint);border:1px solid #cfe6da;border-radius:12px;padding:10px 14px;display:inline-block}
+.fx-note b{color:var(--green)}
+.fx-note small{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
+
+/* Barra de oferta */
+.promo{background:var(--green);color:#eaf5ef;font-size:.9rem}
+.promo .wrap{display:flex;align-items:center;justify-content:center;gap:10px 18px;flex-wrap:wrap;padding-block:10px;text-align:center}
+.promo b{color:var(--sun)}
+.cd{display:inline-flex;gap:6px;font-variant-numeric:tabular-nums;font-weight:700}
+.cd span{background:rgba(255,255,255,.12);padding:2px 8px;border-radius:6px}
+.promo a{color:#fff;font-weight:700}
+
+/* Navegación */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;text-decoration:none;letter-spacing:-.01em}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--green);display:grid;place-items:center}
+.logo i svg{width:18px;height:18px}
+.logo b{color:var(--green2)}
+nav{display:flex;align-items:center;gap:28px}
+nav a{text-decoration:none;font-weight:600;font-size:.94rem;color:var(--ink2)}
+nav a:hover{color:var(--ink)}
+nav .btn{min-height:44px;padding:0 20px;color:#fff;font-size:.92rem}
+@media (max-width:880px){nav a:not(.btn){display:none}}
+
+/* Hero */
+.hero{padding:clamp(40px,6vw,84px) 0 clamp(56px,7vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(2.6rem,6vw,4.7rem);margin-top:18px}
+.hero h1 em{font-style:normal;color:var(--green2)}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--sun2);color:#5a4500;font-weight:700;font-size:.85rem;padding:7px 14px;border-radius:999px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.price-hero{display:flex;align-items:baseline;gap:12px;margin-top:26px}
+.price-hero s{color:var(--muted);font-size:1.15rem;white-space:nowrap}
+.price-hero strong{font-family:var(--serif);font-size:2.6rem;line-height:1}
+.price-hero small{color:var(--muted);font-weight:600}
+.checks{display:flex;flex-wrap:wrap;gap:10px 22px;margin:28px 0 0;padding:0;list-style:none;font-weight:600;font-size:.93rem;color:var(--ink2)}
+.checks li{display:flex;align-items:center;gap:8px}
+.checks svg{width:18px;height:18px;color:var(--green2);flex:none}
+.hero-card{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:22px;box-shadow:var(--sh)}
+.hero-card img{border-radius:18px;aspect-ratio:1/1;object-fit:cover;width:100%}
+.hero-card .tag{position:absolute;top:36px;left:36px;background:var(--coral);color:#fff;font-weight:800;font-size:.85rem;padding:8px 14px;border-radius:999px;box-shadow:0 8px 20px rgba(232,87,63,.35)}
+.hero-card .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.hero-card .mini div{background:var(--mint);border-radius:14px;padding:12px;text-align:center}
+.hero-card .mini b{display:block;font-family:var(--serif);font-size:1.5rem;color:var(--green)}
+.hero-card .mini span{font-size:.78rem;color:var(--ink2);font-weight:600}
+@media (max-width:880px){.hero .wrap{grid-template-columns:1fr}.hero-card{max-width:440px}}
+
+/* Franja de confianza */
+.trust{background:var(--paper);border-block:1px solid var(--line)}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-block:26px}
+.trust div{display:flex;align-items:center;gap:12px;font-weight:600;font-size:.93rem}
+.trust i{width:42px;height:42px;border-radius:12px;background:var(--mint);display:grid;place-items:center;flex:none;color:var(--green2)}
+.trust i svg{width:20px;height:20px}
+.trust small{display:block;color:var(--muted);font-weight:500;font-size:.82rem}
+@media (max-width:880px){.trust .wrap{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.trust .wrap{grid-template-columns:1fr}}
+
+/* Problema / solución */
+.pain{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+.pain div{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.pain .n{font-family:var(--serif);font-size:2.4rem;color:var(--coral);line-height:1}
+.pain b{display:block;font-size:1.12rem;margin-top:12px}
+.pain span{display:block;color:var(--ink2);margin-top:6px;font-size:.96rem}
+@media (max-width:880px){.pain{grid-template-columns:1fr}}
+
+/* Producto estrella */
+.star{background:var(--green);color:#eaf5ef;border-radius:32px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,64px);align-items:center}
+.star>*{min-width:0}
+.star img{border-radius:22px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.star .kicker{color:var(--sun)}
+.star h2{color:#fff;font-size:clamp(2rem,4vw,3rem);margin-top:12px}
+.star p{color:#c7e0d3;margin-top:14px;font-size:1.05rem}
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.days div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px}
+.days b{display:block;color:var(--sun);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+.days span{display:block;color:#fff;font-weight:600;margin-top:6px;font-size:.95rem}
+.star .buy{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:30px}
+.star .buy s{color:#9fbfb0}
+.star .buy strong{font-family:var(--serif);font-size:2.4rem;color:#fff}
+.star small{display:block;color:#9fbfb0;margin-top:12px;font-size:.85rem}
+@media (max-width:880px){.star{grid-template-columns:1fr}.star img{max-width:min(380px,100%)}.days{grid-template-columns:1fr}}
+
+/* Catálogo */
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px;margin-bottom:36px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{font:600 .9rem var(--sans);padding:10px 18px;min-height:42px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.grid{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--sh)}
+.card[hidden]{display:none}
+.card .img{position:relative;aspect-ratio:1/1;background:linear-gradient(150deg,var(--green2),var(--green));overflow:hidden}
+.card .img img{width:100%;height:100%;object-fit:cover}
+.card .img .fb{position:absolute;inset:0;display:flex;align-items:flex-end;padding:20px;color:#fff;font-family:var(--serif);font-size:1.5rem;font-weight:700}
+.card .badge{position:absolute;top:14px;left:14px;z-index:2;background:var(--coral);color:#fff;font-weight:800;font-size:.75rem;padding:6px 11px;border-radius:999px}
+.card .body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.chip{align-self:flex-start;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green2);background:var(--mint);padding:5px 11px;border-radius:999px}
+.card h3{font-size:1.25rem;font-weight:800}
+.card p{color:var(--ink2);font-size:.95rem}
+.card ul{margin:2px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px;font-size:.92rem}
+.card li{display:flex;gap:9px}
+.card li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' stroke='%231d1600' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.card .foot{margin-top:auto;padding-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px dashed var(--line)}
+.card .price{font-family:var(--serif);font-size:1.7rem;font-weight:700}
+.card .price small{font-family:var(--sans);font-size:.72rem;color:var(--muted);font-weight:700;margin-right:3px}
+.card .price s{font-family:var(--sans);font-size:.85rem;color:var(--muted);margin-left:6px;font-weight:500}
+.card .btn{min-height:46px;padding:0 20px}
+.note{color:var(--muted);font-size:.86rem;margin-top:22px}
+
+/* Test */
+.quizband{background:var(--sun2)}
+.quiz{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
+.qbox{background:var(--paper);border-radius:24px;padding:clamp(22px,3vw,36px);box-shadow:var(--sh);min-width:0}
+.qstep{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.qbar{height:5px;border-radius:5px;background:var(--line);margin-top:10px;overflow:hidden}
+.qbar i{display:block;height:100%;background:var(--green2);transition:width .3s}
+.qbox h3{font-size:1.45rem;margin:20px 0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.opts{grid-template-columns:1fr}}
+.opts button{text-align:left;font:600 1rem var(--sans);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:15px 16px;cursor:pointer;min-height:56px}
+.opts button:hover{border-color:var(--green2);background:var(--mint)}
+.res{display:flex;flex-direction:column;gap:14px}
+.res .t{font-family:var(--serif);font-size:1.9rem;font-weight:700}
+.res p{color:var(--ink2)}
+.res .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.again{background:none;border:0;font:600 .95rem var(--sans);text-decoration:underline;cursor:pointer;color:var(--ink2)}
+@media (max-width:880px){.quiz{grid-template-columns:1fr;gap:28px}}
+
+/* Pasos */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:44px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--green);color:var(--sun);font:700 1.1rem var(--serif);margin-bottom:14px}
+.steps b{display:block;font-size:1.1rem}
+.steps span{display:block;color:var(--ink2);margin-top:6px;font-size:.95rem}
+@media (max-width:880px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.steps{grid-template-columns:1fr}}
+
+/* Garantía */
+.guar{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,4vw,48px);margin-top:56px;box-shadow:var(--sh)}
+.seal{width:124px;height:124px;border-radius:50%;background:var(--sun);display:grid;place-content:center;text-align:center;font:700 2.8rem/1 var(--serif);outline:2px dashed var(--sun);outline-offset:6px}
+.seal small{display:block;font:700 .66rem var(--sans);letter-spacing:.12em;text-transform:uppercase;margin-top:4px}
+.guar h3{font-size:1.6rem;font-family:var(--serif)}
+.guar p{color:var(--ink2);margin-top:8px;max-width:48em}
+@media (max-width:560px){.guar{grid-template-columns:1fr}}
+
+/* Plan gratis */
+.free{background:var(--green);color:#eaf5ef}
+.free .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.free h2{color:#fff;font-size:clamp(2rem,4vw,3rem)}
+.free .kicker{color:var(--sun)}
+.free p{color:#c7e0d3;margin-top:14px}
+.free ul{margin:20px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.free li{display:flex;gap:10px;font-weight:600}
+.free li::before{content:"✓";color:var(--sun);font-weight:800}
+.lead-form{display:grid;gap:10px;background:#fff;border-radius:22px;padding:26px;color:var(--ink);box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.lead-form label{font-weight:600;font-size:.88rem}
+.lead-form input{width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;font:inherit}
+.lead-form input:focus{outline:none;border-color:var(--green2)}
+.lead-form .btn{width:100%;margin-top:6px}
+.lead-form small{color:var(--muted);font-size:.78rem}
+@media (max-width:880px){.free .wrap{grid-template-columns:1fr}}
+
+/* FAQ */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 2px;font-weight:700;font-size:1.04rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;background:var(--mint);display:grid;place-items:center;font:700 1.2rem var(--sans);color:var(--green2);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 2px 20px;color:var(--ink2);max-width:62ch}
+@media (max-width:880px){.faq{grid-template-columns:1fr;gap:24px}}
+
+/* Cierre y pie */
+.final{text-align:center}
+.final h2{font-size:clamp(2.2rem,5vw,3.6rem)}
+.final .ctas{justify-content:center}
+footer{background:#0b2a20;color:#a9c4b7;font-size:.92rem}
+footer .wrap{padding-block:56px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px}
+footer .logo{color:#fff}footer .logo b{color:var(--sun)}
+footer h4{color:#fff;margin:0 0 12px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-top:22px;font-size:.82rem}
+@media (max-width:720px){footer .wrap{grid-template-columns:1fr}}
+
+/* Barra fija en teléfono */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s}
+.mbar.on{transform:none}
+.mbar b{display:block;font-size:.98rem;line-height:1.2}
+.mbar span{font-size:.82rem;color:var(--muted)}
+.mbar .btn{min-height:46px;padding:0 20px}
+@media (max-width:720px){.mbar{display:flex}}
+</style>
+
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="/" aria-label="Hábitos Fix Hoy, inicio">
+      <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" stroke="#ffd23f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
+      <span>Hábitos<b>Fix</b>Hoy</span>
+    </a><nav aria-label="Principal"><a href="/">Inicio</a><a href="/calculadora/">Calculadora</a><a href="/blog/">Blog</a></nav></div></header>
+<main>
+
+<section class="free" id="plan-gratis"><div class="wrap">
+  <div>
+    <span class="kicker">Reto gratis · 7 días · 10 minutos por día</span>
+    <h1 style="color:#fff;font-size:clamp(2.4rem,5vw,3.9rem);margin-top:12px">Enero sin deudas nuevas</h1>
+    <p style="font-size:1.12rem">En enero llegan juntas las compras de diciembre. Este reto no borra tu deuda en una semana: te muestra a dónde se va tu sueldo y qué hacer para no sumar otra cuota.</p>
+    <ul>
+      <li>Una tarea corta por día, sin saber de finanzas</li>
+      <li>Planilla de gastos para Excel y Google Sheets</li>
+      <li>El plan completo se abre al instante</li>
+    </ul>
+  </div>
+  <iframe width="100%" height="560" src="https://b05c9902.sibforms.com/v2/serve/MUIFAKjHfVYg1WBz8fG6wWmt7GUpkIeCM3rdVV0Nj5Br3YGjsh43AKcHQHebRF1_E-SpbD7QRLnEKfkwRIsDz26s-ymDn1odXa7Xt9YtxQxYPe9KOM4AT4WH-W144UiVq17fkWQClfOsOonjuvPh1O0QGym4KB1GwLM9IC8csYP92mTTRvoUFW-iwDqXTwKfwkY1siAk3nM3jPnVNg==" frameborder="0" scrolling="auto" allowfullscreen style="display: block;margin-left: auto;margin-right: auto;max-width: 100%;"></iframe>
+</div></section>
+<section><div class="wrap">
+  <div class="center"><span class="kicker">Qué haces cada día</span><h2 class="h2">Siete pasos chicos</h2></div>
+  <ol class="steps"><li><b>La foto de hoy</b><span>Dos números: cuánto entra y cuánto debes en total.</span></li><li><b>Los gastos hormiga</b><span>Encontrar lo que se cobra solo y ya no usas.</span></li><li><b>Cortar 3 fugas</b><span>Una suscripción y dos gastos chicos menos.</span></li><li><b>La tarjeta y las cuotas</b><span>Saber qué parte del sueldo ya está comprometida.</span></li><li><b>El reparto</b><span>Tu 50/30/20 real, con tus números.</span></li><li><b>Págate primero</b><span>Separar un monto el mismo día que cobras.</span></li><li><b>Tu primer colchón</b><span>Una meta y una fecha, por escrito.</span></li></ol>
+</div></section>
+<section class="final" style="padding-top:0"><div class="wrap"><h2>¿Pagas la tarjeta y <span class="hl">no baja</span>?</h2><p class="lead" style="margin-inline:auto">Calcula cuántos meses te faltan si sigues pagando el mínimo.</p><div class="ctas"><a class="btn btn-main" href="/calculadora/">Abrir la calculadora</a></div></div></section>
+
+</main>
+<footer><div class="wrap" style="grid-template-columns:1fr"><p class="legal" style="border:0;padding:0">© 2026 Hábitos Fix Hoy · Contenido educativo, no es asesoramiento financiero. · <a href="/">Inicio</a> · <a href="/privacidad/">Privacidad</a> · <a href="mailto:contacto@habitosfixhoy.online">contacto@habitosfixhoy.online</a></p></div></footer>
+</body>
+</html>
